@@ -1,8 +1,27 @@
 # Timing Design System
 
-CSS design system (plus thin React wrappers) for the OpenCanoeTiming tools: c123-server admin, penalty check, XML tools and the 2026/27 rebuild clients.
+The shared look of the OpenCanoeTiming operator tools: a CSS design system with thin React wrappers, used by the C123 Server admin page, the penalty-check app and the XML tools. It is built for people who work at a finish line or in a timing booth for a whole race day: quiet, dense and legible, in a dark and a light theme.
 
 **[Components](https://opencanoetiming.github.io/timing-design-system/playbooks/)** · [Admin specimen](https://opencanoetiming.github.io/timing-design-system/playbooks/specimen-admin.html) · [User-tool specimen](https://opencanoetiming.github.io/timing-design-system/playbooks/specimen-user.html)
+
+> **Status: released (1.x).** Unlike the applications, this package is released from `main`: version 1.x is what the rebuilt tools use. The previous line keeps 0.9 (tag [`legacy-2026`](https://github.com/OpenCanoeTiming/timing-design-system/tree/legacy-2026), branch `legacy/2026`, served at `/v0.9/`). The applications' rebuild: [Rebuild 2026/27 project board](https://github.com/orgs/OpenCanoeTiming/projects/3).
+
+## How it fits with the other projects
+
+[OpenCanoeTiming](https://github.com/OpenCanoeTiming) is a set of open-source tools that work alongside Canoe123, the timing software used at canoe slalom races in Czechia.
+
+```text
+Canoe123 (timing software on the timing PC)
+   │  live TCP feed + XML results file
+   ▼
+c123-server              venue laptop: the single source of truth for the clients
+   ├──► c123-scoreboard      big screens and LED walls at the venue
+   ├──► c123-penalty-check   tablets for checking and correcting gate penalties
+   └──► c123-live-mini       public live results on the internet
+
+timing-design-system     shared styles for the server's admin page, penalty-check and the XML tools
+c123-xml-tools           standalone browser tools for Canoe123 XML files
+```
 
 ## What 1.0 is
 
@@ -104,7 +123,7 @@ Put the theme class on `<html>`, not on `<body>`: derived custom properties reso
 
 ## Migration from 0.9
 
-Breaking. Consumers migrate in their own issue: c123-server#221, c123-penalty-check#172, c123-xml-tools#7.
+Breaking. The OpenCanoeTiming tools have moved to 1.x; the tables below are for anyone still on 0.9.
 
 **Removed, no replacement:**
 
@@ -113,8 +132,6 @@ Breaking. Consumers migrate in their own issue: c123-server#221, c123-penalty-ch
 - status: `card-status-*`, `connection-status`, `status-indicator*`, `connected` / `connecting` / `disconnected` / `open` / `disabled` state classes, `cell-status`
 - components: `kbd*`, `dots-*`, `spinner-{md,accent,success,warning,error,white}`, `loading-overlay-blur`, `toast-container-*` positions, `toast-progress*`, `toast-exiting`, `tabs-{pills,bordered,full,sm,lg}`, `tab-icon`, `modal-{sm,xl}`, `modal-backdrop`, `modal-confirm`, `modal-icon-*`, `modal-footer-{left,center}`, `menu-trigger`, `btn-lg`, `card-spacious`, `table-bordered`, `cell-numeric` (→ `col-num`), `header-title-lg`, `header-{compact,elevated,plain}` (→ `app-header-compact`), `log-{sm,md,lg,compact}`, `log-entry-{error,warn}` (→ `data-level`), `log-filter-{level}`, `log-live-indicator` (→ `log-live`), `log-empty-{icon,text}`, `progress-{striped,animated,lg,accent}`, `dropzone-{sm,lg,text,file-icon,file-info}`
 - layout/utilities: `container-{sm,md,lg,xl}`, `grid-cols-{1,4}`, `m-*`, `p-*`, `mt-*`, `mb-*`, `gap-{6,8}`, `text-{base,lg,xl,2xl,left,primary,accent}`, `font-{normal,bold,mono}`, `inline*`, `h-full`, `min-h-screen`, `flex-{row,auto,none}`, `items-end`, `justify-{start,center}`
-
-Known consumer hits: c123-xml-tools uses `cell-numeric` and `text-primary` (penalties-quality-analyzer, race-combinator, participant-adder); c123-server uses `card-status-success` and `status-dot-glow`.
 
 **Renamed / reshaped:**
 
@@ -156,6 +173,10 @@ npm run typecheck  # React wrappers
 
 Conventional commits; Release Please owns versions and CHANGELOG. `legacy/2026` takes `fix:` only.
 
+## Where this is going
+
+The system grows only with what the tools actually use: a component is added when a consumer needs it, and removed when none does. Releases follow semantic versioning, so `/v1/` keeps working for static pages.
+
 ## License
 
-MIT
+[MIT](LICENSE)
