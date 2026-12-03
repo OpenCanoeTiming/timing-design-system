@@ -4,7 +4,7 @@ The shared look of the OpenCanoeTiming operator tools: a CSS design system with 
 
 **[Components](https://opencanoetiming.github.io/timing-design-system/playbooks/)** · [Admin specimen](https://opencanoetiming.github.io/timing-design-system/playbooks/specimen-admin.html) · [User-tool specimen](https://opencanoetiming.github.io/timing-design-system/playbooks/specimen-user.html)
 
-> **Status: released (1.x).** Unlike the applications, this package is released from `main`: version 1.x is what the rebuilt tools use. The previous line keeps 0.9 (tag [`legacy-2026`](https://github.com/OpenCanoeTiming/timing-design-system/tree/legacy-2026), branch `legacy/2026`, served at `/v0.9/`). The applications' rebuild: [Rebuild 2026/27 project board](https://github.com/orgs/OpenCanoeTiming/projects/3).
+> **Status: released (1.x).** Unlike the applications, this package is released from `main`: version 1.x is what the rebuilt tools use. The previous line keeps 0.9 (tag [`legacy-2026`](https://github.com/OpenCanoeTiming/timing-design-system/tree/legacy-2026), branch `legacy/2026`, served at `/v0.9/`). The applications' rebuild: [c123-server milestones](https://github.com/OpenCanoeTiming/c123-server/milestones), design and contract in [c123-server `docs/arch`](https://github.com/OpenCanoeTiming/c123-server/tree/main/docs/arch).
 
 ## How it fits with the other projects
 
